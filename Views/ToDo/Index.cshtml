@@ -1,0 +1,30 @@
+@model IEnumerable<Todo.Models.ToDoItem>
+
+@{
+    ViewData["Title"] = "To-Do List";
+}
+
+<h2>My To-Do List</h2>
+
+<form asp-action="Add" method="post">
+    <input type="text" name="task" placeholder="Enter new task" required />
+    <button type="submit">Add</button>
+</form>
+
+<ul>
+@foreach (var item in Model)
+{
+    <li>
+        @if (item.IsCompleted)
+        {
+            <s>@item.Task</s>
+        }
+        else
+        {
+            @item.Task
+            <a asp-action="Complete" asp-route-id="@item.Id">✅</a>
+        }
+        <a asp-action="Delete" asp-route-id="@item.Id">❌</a>
+    </li>
+}
+</ul>
